@@ -1,0 +1,125 @@
+﻿@model IEnumerable<Test_WebApplication.Models.Entites.Contact>
+@{
+    ViewData["Title"] = "Message";
+    var currentSearch = ViewBag.CurrentSearch as string ?? "";
+    int currentPage = ViewBag.CurrentPage ?? 1;
+    int totalPages = ViewBag.TotalPages ?? 1;
+}
+<h2>Message</h2>
+<form method="get" class="row g-2 mb -3">
+<div class="col-auto">
+<input name="search" value="@currentSearch" class="form-control" placeholder="Enter by Name or Email"/>
+</div>
+<div class="col-auto">
+    <button class="btn btn-outline-primary">Search</button>
+    <a class="btn btn-outline-secondary" href="/Contact">Reset</a>
+</div>
+</form>
+
+<style>
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        font-family: Arial, sans-serif;
+    }
+
+    
+    th {
+        background-color: #0078d7; 
+        color: white;
+        text-align: left;
+        padding: 10px;
+    }
+
+    
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        color: #333;
+        vertical-align: top;
+    }
+
+    
+    tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    
+    tr:hover {
+        background-color: #e6f2ff;
+    }
+
+    
+    a {
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        color: white;
+        margin-right: 5px;
+    }
+
+    a[href*="Details"] {
+        background-color: #0078d7;
+    }
+
+    a[href*="Edit"] {
+        background-color: #ffc107;
+        color: black;
+    }
+
+    a[href*="Delete"] {
+        background-color: #dc3545;
+    }
+
+    a:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<table class="tabel tabel-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>TimeStamp(UTC)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Email</td>
+                <td style="max-width:360px;">@item.Message</td>
+                <td>@item.Timestamp.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <a href="/Contact/Details/@item.Id">Details</a> |
+                    <a href="/Contact/Edit/@item.Id">Edit</a> |
+                    <a href="/Contact/Delete/@item.Id">Delete</a>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav aria-label="Page navigation">
+<ul class="pagination">
+    <li class="page-item @(currentPage==1? "disabled":"")">
+    <a class="page-link" href="?search=@currentSearch&page=@(currentPage -1)">Previous</a>
+    </li>
+        @for(int i = 1; i <= totalPages; i++)
+        {
+            <li class="page-item @(i==currentPage ? "active":"")">
+            <a class="page-link" href="?search=@currentSearch&page=@i">@i</a>
+            </li>
+        }
+        <li class="page-item @(currentPage==totalPages? "disabled":"")">
+        <a class="page-link" href="?search=@currentSearch&page=@(currentPage+1)">Next</a>
+        </li>
+    </ul>
+</nav>

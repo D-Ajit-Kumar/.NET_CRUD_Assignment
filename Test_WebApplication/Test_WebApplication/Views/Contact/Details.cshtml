@@ -1,0 +1,16 @@
+﻿@model Test_WebApplication.Models.Entites.Contact
+@{
+    ViewData["Title"] = "Contact Details";
+}
+
+<h2>Contact Details</h2>
+
+<div class="border p-3 mb-3">
+    <strong>Name:</strong> @Model.Name<br />
+    <strong>Email:</strong> @Model.Email<br />
+    <strong>Message:</strong> @Model.Message<br />
+    <strong>Timestamp:</strong> @Model.Timestamp
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+<a asp-action="Index" class="btn btn-secondary">Back</a>
